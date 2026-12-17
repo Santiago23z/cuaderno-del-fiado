@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6ecd8;
+  --foreground: #3b2b20;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* "Notebook paper" palette, shared by every screen. */
+  --color-paper: #f6ecd8;
+  --color-paper-light: #fdf6e3;
+  --color-ink: #3b2b20;
+  --color-ink-light: #6b5744;
+  --color-ink-muted: #8a7560;
+  --color-line: #d8c8a8;
+
+  /* Fiado (debt) and abono (payment) stay consistent across the app. */
+  --color-fiado: #b85c38;
+  --color-fiado-dark: #8a4228;
+  --color-abono: #4f7a52;
+  --color-abono-dark: #34592f;
+
+  /* Destructive actions (delete). */
+  --color-danger: #a33b2b;
+  --color-danger-dark: #7f2d20;
+
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-caveat);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--color-line) 32px
+  );
+  background-attachment: local;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

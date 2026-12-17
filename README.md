@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Day 1/30 — El cuaderno del fiado
 
-## Getting Started
+*Reemplaza el cuaderno de papel donde los tenderos colombianos anotan quién les debe ("fiado") — y donde siempre se les olvida cobrar.*
 
-First, run the development server:
+## The problem
+
+In Colombian neighborhood stores ("tiendas de barrio"), the owner tracks customer debt ("fiado") in a paper notebook. It gets lost, smudged, or the shopkeeper simply forgets to follow up. This app is that notebook, digitized.
+
+## Features
+
+- Home screen with the total amount owed to the store (COP format, e.g. `$ 125.000`), a search bar, and a client list sorted by balance (highest debt first), each showing "last fiado N days ago".
+- Add a client (name required, optional 10-digit Colombian cellphone).
+- Empty state with a "Load example" button (seeds 4-5 realistic clients) and a "add my first client" button, so the demo video always has something to show.
+- Client detail screen: current balance, "Fiar" (add debt) and "Abonar" (register a payment) panels with a live-formatted amount input, optional notes, and movement history (most recent first).
+- An abono can never leave the balance negative — validated on the client.
+- "Collect via WhatsApp" button that opens `wa.me` with a pre-filled, friendly message.
+- Edit and delete clients, with an in-app confirmation modal (no native `confirm()`/`alert()`).
+- All data lives in `localStorage` under a versioned key (`fiado:v1`), wrapped in `try/catch` so the app keeps working in memory even if storage is unavailable.
+
+## Technical detail: works offline
+
+The app is an installable PWA that keeps working after the first visit, even with no internet connection:
+
+- `app/manifest.ts` + generated PNG icons (via `next/og`'s `ImageResponse`) make it installable on a phone's home screen.
+- A hand-written service worker (`public/sw.js`, no library) precaches the app shell, serves navigations network-first with an offline fallback to the cached shell, and serves hashed Next.js static assets (`/_next/static/`) cache-first.
+- The service worker is only registered in production, from a small client component, so local development never serves stale files.
+
+## Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4
+
+No extra dependencies were installed — everything runs on what `create-next-app` already provides.
+
+## Running it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To try the offline PWA behavior, build and run in production mode, then turn off your network after the first load:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+### Tests
 
-To learn more about Next.js, take a look at the following resources:
+Pure business logic (money formatting/parsing, balances, validation, WhatsApp links, date math) lives in `lib/` with zero React dependency, and is tested with Node's native test runner (no extra dependencies):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm test
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Demo: (coming soon)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Claude Code as support.
