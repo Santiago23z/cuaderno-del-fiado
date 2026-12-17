@@ -1,10 +1,28 @@
 import { formatCOP } from "./money.ts";
 
+/**
+ * Gets the name to greet the client by: just the first name ("María Pérez"
+ * -> "María"), except when the name starts with "Don"/"Doña", which stays
+ * together with the next word ("Don Jorge" -> "Don Jorge"). A one-word name
+ * is returned as-is.
+ */
+export function extractFirstName(fullName: string): string {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return fullName.trim();
+
+  const [first, second] = parts;
+  if (second && /^(don|doña)$/i.test(first)) {
+    return `${first} ${second}`;
+  }
+  return first;
+}
+
 /** Friendly collection message sent to the client. */
 export function buildWhatsAppMessage(name: string, balance: number): string {
-  return `Hola ${name} 👋 Te escribo de la tienda para recordarte que tienes un saldo pendiente de ${formatCOP(
+  const firstName = extractFirstName(name);
+  return `Hola ${firstName}, ¿cómo va todo? Te recuerdo que en la tienda quedó un saldo de ${formatCOP(
     balance
-  )}. Cuando puedas, pasas. ¡Muchas gracias!`;
+  )}. Cuando puedas pasas. ¡Gracias!`;
 }
 
 /**

@@ -1,3 +1,5 @@
+import { formatCOP } from "./money.ts";
+
 export interface ValidationResult {
   valid: boolean;
   error?: string;
@@ -11,7 +13,7 @@ export function isValidColombianPhone(phone: string): boolean {
 
 export function validateClientName(name: string): ValidationResult {
   if (!name.trim()) {
-    return { valid: false, error: "El nombre es obligatorio" };
+    return { valid: false, error: "Escribe el nombre del cliente." };
   }
   return { valid: true };
 }
@@ -19,14 +21,14 @@ export function validateClientName(name: string): ValidationResult {
 export function validatePhone(phone: string): ValidationResult {
   if (!phone.trim()) return { valid: true }; // optional field
   if (!isValidColombianPhone(phone)) {
-    return { valid: false, error: "El celular debe tener 10 dígitos" };
+    return { valid: false, error: "El celular necesita 10 dígitos." };
   }
   return { valid: true };
 }
 
 export function validateFiado(amount: number): ValidationResult {
   if (!amount || amount <= 0) {
-    return { valid: false, error: "Ingresa un monto mayor a cero" };
+    return { valid: false, error: "Anota un monto mayor a cero." };
   }
   return { valid: true };
 }
@@ -34,10 +36,13 @@ export function validateFiado(amount: number): ValidationResult {
 /** An abono (payment) can never leave the balance negative. */
 export function validateAbono(currentBalance: number, amount: number): ValidationResult {
   if (!amount || amount <= 0) {
-    return { valid: false, error: "Ingresa un monto mayor a cero" };
+    return { valid: false, error: "Anota un monto mayor a cero." };
   }
   if (amount > currentBalance) {
-    return { valid: false, error: "Ese abono es mayor al saldo pendiente" };
+    return {
+      valid: false,
+      error: `El abono no puede ser mayor que lo que debe (${formatCOP(currentBalance)}).`,
+    };
   }
   return { valid: true };
 }

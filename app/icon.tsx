@@ -11,15 +11,14 @@ export default function Icon() {
           width: "100%",
           height: "100%",
           display: "flex",
+          position: "relative",
           alignItems: "center",
           justifyContent: "center",
-          background: "#3b2b20",
-          color: "#f6ecd8",
-          fontSize: 22,
-          fontWeight: 700,
+          background: "#1e3a8a",
         }}
       >
-        $
+        <div style={{ position: "absolute", left: 6, top: 0, bottom: 0, width: 2, background: "#c81e2b" }} />
+        <div style={{ color: "#fcfcf9", fontSize: 22, fontWeight: 700 }}>$</div>
       </div>
     ),
     { ...size }

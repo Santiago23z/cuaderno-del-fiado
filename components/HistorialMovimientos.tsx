@@ -14,21 +14,19 @@ export default function HistorialMovimientos({ movements }: HistorialMovimientos
   const sorted = [...movements].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
-    <ul className="flex flex-col gap-2">
+    <ul className="flex flex-col">
       {sorted.map((m) => (
-        <li
-          key={m.id}
-          className="flex items-center justify-between gap-3 rounded-xl border border-line bg-paper-light px-4 py-3"
-        >
-          <div>
-            <p className={`font-medium ${m.type === "fiado" ? "text-fiado-dark" : "text-abono-dark"}`}>
-              {m.type === "fiado" ? "Fiado" : "Abono"}
-            </p>
+        <li key={m.id} className="flex items-center justify-between gap-3 border-b border-line py-3 last:border-b-0">
+          <div className="min-w-0">
             <p className="text-xs text-ink-muted">{formatDateEs(m.date)}</p>
-            {m.note && <p className="mt-1 text-sm text-ink-light">{m.note}</p>}
+            {m.note && <p className="mt-0.5 truncate text-sm text-ink-light">{m.note}</p>}
           </div>
-          <p className={`font-display text-2xl whitespace-nowrap ${m.type === "fiado" ? "text-fiado" : "text-abono"}`}>
-            {m.type === "fiado" ? "+" : "-"} {formatCOP(m.amount)}
+          <p
+            className={`shrink-0 whitespace-nowrap font-hand text-2xl ${
+              m.type === "fiado" ? "text-fiado" : "text-abono"
+            }`}
+          >
+            {m.type === "fiado" ? "+" : "−"} {formatCOP(m.amount)}
           </p>
         </li>
       ))}

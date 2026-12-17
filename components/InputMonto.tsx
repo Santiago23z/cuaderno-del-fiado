@@ -18,8 +18,8 @@ export default function InputMonto({ id, label, value, onChange, autoFocus }: In
       <label htmlFor={id} className="mb-1 block text-sm font-medium text-ink-light">
         {label}
       </label>
-      <div className="flex items-center gap-2 rounded-xl border border-line bg-paper px-4 py-2">
-        <span className="font-display text-3xl text-ink-muted">$</span>
+      <div className="flex items-center gap-2 rounded-md border border-line bg-paper px-4 py-2">
+        <span className="text-2xl font-bold text-ink-muted">$</span>
         <input
           id={id}
           name={id}
@@ -30,7 +30,7 @@ export default function InputMonto({ id, label, value, onChange, autoFocus }: In
           placeholder="0"
           value={formatAmountTyped(value)}
           onChange={(e) => onChange(e.target.value.replace(/\D/g, ""))}
-          className="w-full bg-transparent font-display text-3xl text-ink outline-none"
+          className="w-full bg-transparent text-2xl font-bold text-ink outline-none"
         />
       </div>
     </div>

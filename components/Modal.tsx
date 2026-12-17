@@ -30,11 +30,11 @@ export default function Modal({ open, title, onClose, children }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="w-full max-w-md rounded-2xl bg-paper-light p-5 shadow-xl"
+        className="hoja-modal w-full max-w-md rounded-t-md border-t border-line bg-paper-light p-5 shadow-sm sm:rounded-md sm:border"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between gap-4">
-          <h2 id="modal-title" className="font-display text-3xl leading-none text-ink">
+          <h2 id="modal-title" className="text-xl font-bold leading-none text-ink">
             {title}
           </h2>
           <button

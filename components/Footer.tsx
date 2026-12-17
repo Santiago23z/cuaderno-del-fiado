@@ -1,8 +1,8 @@
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-line/60 px-4 py-4 text-center text-xs text-ink-muted">
+    <footer className="mt-auto border-t border-line px-4 py-4 text-center text-xs text-ink-muted">
       <p>
-        Day 1/30 · hecho por{" "}
+        Hecho por{" "}
         <a
           href="https://x.com/santizapatadev"
           target="_blank"
@@ -10,15 +10,15 @@ export default function Footer() {
           className="underline underline-offset-2 hover:text-ink"
         >
           Santiago Zapata
-        </a>{" "}
-        ·{" "}
+        </a>
+        . Día 1 de 30.{" "}
         <a
-          href="https://github.com/Santiago23z"
+          href="https://github.com/Santiago23z/cuaderno-del-fiado"
           target="_blank"
           rel="noopener noreferrer"
           className="underline underline-offset-2 hover:text-ink"
         >
-          GitHub
+          Código
         </a>
       </p>
     </footer>

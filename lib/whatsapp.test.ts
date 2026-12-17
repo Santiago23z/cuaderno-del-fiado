@@ -1,11 +1,29 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildWhatsAppMessage, buildWhatsAppLink } from "./whatsapp.ts";
+import { buildWhatsAppMessage, buildWhatsAppLink, extractFirstName } from "./whatsapp.ts";
 
-test("buildWhatsAppMessage includes the name and formatted balance", () => {
-  const message = buildWhatsAppMessage("Jorge", 50000);
-  assert.match(message, /Jorge/);
+test("extractFirstName keeps only the first word of a two-word name", () => {
+  assert.equal(extractFirstName("María Pérez"), "María");
+});
+
+test("extractFirstName keeps Don/Doña together with the next word", () => {
+  assert.equal(extractFirstName("Don Jorge"), "Don Jorge");
+  assert.equal(extractFirstName("Doña Esperanza"), "Doña Esperanza");
+});
+
+test("extractFirstName returns a one-word name as-is", () => {
+  assert.equal(extractFirstName("Camilo"), "Camilo");
+});
+
+test("buildWhatsAppMessage greets by first name and includes the formatted balance", () => {
+  const message = buildWhatsAppMessage("Jorge Ramírez", 50000);
+  assert.match(message, /^Hola Jorge,/);
   assert.match(message, /\$ 50\.000/);
+});
+
+test("buildWhatsAppMessage keeps Don/Doña together when greeting", () => {
+  const message = buildWhatsAppMessage("Don Jorge", 50000);
+  assert.match(message, /^Hola Don Jorge,/);
 });
 
 test("buildWhatsAppLink uses the +57 prefix when there's a valid phone", () => {

@@ -23,25 +23,24 @@ export default function HomePage() {
 
   if (!ready) {
     return (
-      <main className="mx-auto flex w-full max-w-md flex-1 items-center justify-center px-4 py-6">
+      <main className="margen-cuaderno mx-auto flex w-full max-w-md flex-1 items-center justify-center py-6">
         <p className="text-ink-muted">Cargando tu cuaderno...</p>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-6">
-      <header className="text-center">
-        <p className="font-display text-xl text-ink-light">El cuaderno del fiado</p>
-        <p className="mt-2 text-sm text-ink-muted">Te deben</p>
-        <p className="font-display text-6xl text-ink">{formatCOP(total)}</p>
+    <main className="margen-cuaderno mx-auto flex w-full max-w-md flex-1 flex-col gap-6 py-6 pb-28">
+      <header>
+        <p className="text-sm text-ink-muted">Me deben</p>
+        <p className="subrayado-doble mt-1 font-hand text-5xl text-ink">{formatCOP(total)}</p>
       </header>
 
       {clients.length === 0 ? (
         <EstadoVacio onAddFirst={() => setModalOpen(true)} onLoadExample={loadExample} />
       ) : (
         <>
-          <div className="flex flex-col gap-3">
+          <div>
             <label htmlFor="buscar-cliente" className="sr-only">
               Buscar cliente
             </label>
@@ -50,21 +49,14 @@ export default function HomePage() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar cliente..."
-              className="min-h-11 w-full rounded-xl border border-line bg-paper-light px-4 py-2 text-ink outline-none focus:border-ink-light"
+              placeholder="Buscar cliente"
+              className="min-h-11 w-full rounded-md border border-line bg-paper px-4 py-2 text-ink outline-none"
             />
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="flex min-h-11 items-center justify-center rounded-xl bg-ink px-4 py-3 font-medium text-paper-light transition-opacity hover:opacity-90 motion-reduce:transition-none"
-            >
-              + Cliente
-            </button>
           </div>
 
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col">
             {filtered.length === 0 ? (
-              <li className="text-center text-ink-muted">No encontramos a nadie con ese nombre.</li>
+              <li className="py-6 text-center text-ink-muted">No encontramos a nadie con ese nombre.</li>
             ) : (
               filtered.map((c) => (
                 <li key={c.id}>
@@ -74,6 +66,20 @@ export default function HomePage() {
             )}
           </ul>
         </>
+      )}
+
+      {clients.length > 0 && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper">
+          <div className="mx-auto max-w-md px-4 pt-3" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
+            <button
+              type="button"
+              onClick={() => setModalOpen(true)}
+              className="flex min-h-11 w-full items-center justify-center rounded-md bg-ink px-4 py-3 font-medium text-paper-light transition-opacity hover:opacity-90 motion-reduce:transition-none"
+            >
+              Anotar cliente nuevo
+            </button>
+          </div>
+        </div>
       )}
 
       <ModalCliente

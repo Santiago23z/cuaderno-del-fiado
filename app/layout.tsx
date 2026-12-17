@@ -1,35 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Caveat } from "next/font/google";
+import { Atkinson_Hyperlegible, Patrick_Hand } from "next/font/google";
 import Footer from "@/components/Footer";
 import RegistrarServiceWorker from "@/components/RegistrarServiceWorker";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const atkinson = Atkinson_Hyperlegible({
+  variable: "--font-atkinson",
   subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
+const patrickHand = Patrick_Hand({
+  variable: "--font-patrick",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400"],
 });
 
 export const metadata: Metadata = {
   title: "El cuaderno del fiado",
-  description:
-    "Lleva el control de los fiados de tu tienda, sin papel y sin que se te olvide cobrar.",
+  description: "Anota quién te debe y cuánto, como en el cuaderno de la tienda. Sin papel y sin que se te olvide cobrar.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#3b2b20",
+  themeColor: "#1e3a8a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${geistSans.variable} ${caveat.variable} h-full`}>
+    <html lang="es-CO" className={`${atkinson.variable} ${patrickHand.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
         <div className="flex flex-1 flex-col">{children}</div>
         <Footer />

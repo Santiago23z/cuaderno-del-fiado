@@ -1,47 +1,130 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6ecd8;
-  --foreground: #3b2b20;
+  --background: #fcfcf9;
+  --foreground: #1e3a8a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* "Notebook paper" palette, shared by every screen. */
-  --color-paper: #f6ecd8;
-  --color-paper-light: #fdf6e3;
-  --color-ink: #3b2b20;
-  --color-ink-light: #6b5744;
-  --color-ink-muted: #8a7560;
-  --color-line: #d8c8a8;
+  /* Paleta "cuaderno de tienda": papel, tinta de esfero y margen rojo. */
+  --color-paper: #fcfcf9;
+  --color-paper-light: #ffffff;
+  --color-ink: #1e3a8a;
+  --color-ink-light: #475a6b;
+  --color-ink-muted: #5b6472;
+  --color-line: #d6e2f0;
 
-  /* Fiado (debt) and abono (payment) stay consistent across the app. */
-  --color-fiado: #b85c38;
-  --color-fiado-dark: #8a4228;
-  --color-abono: #4f7a52;
-  --color-abono-dark: #34592f;
+  /* Lo que deben usa el rojo del margen; los abonos, verde. */
+  --color-fiado: #c81e2b;
+  --color-fiado-dark: #9c1721;
+  --color-abono: #15803d;
+  --color-abono-dark: #0f6530;
 
-  /* Destructive actions (delete). */
-  --color-danger: #a33b2b;
-  --color-danger-dark: #7f2d20;
+  /* Eliminar/errores comparten el rojo del margen. */
+  --color-danger: #c81e2b;
+  --color-danger-dark: #9c1721;
 
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-caveat);
+  --font-sans: var(--font-atkinson);
+  --font-hand: var(--font-patrick);
+}
+
+html {
+  /* Base un poco más grande que el estándar del navegador: más fácil de leer
+     en un celular viejo, sin desarmar la escala de espaciados de Tailwind. */
+  font-size: 106.25%;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 31px,
-    var(--color-line) 32px
-  );
+  line-height: 1.5;
+  /* Hoja cuadriculada: líneas finas cada 24px, en horizontal y vertical. */
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 23px, var(--color-line) 23px, var(--color-line) 24px),
+    repeating-linear-gradient(to right, transparent 0, transparent 23px, var(--color-line) 23px, var(--color-line) 24px);
   background-attachment: local;
+}
+
+/* Foco de teclado visible en toda la app, sin importar qué utilidad de
+   Tailwind haya quitado el contorno nativo del navegador. */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Margen rojo vertical del cuaderno, a lo largo de toda la hoja. */
+.margen-cuaderno {
+  position: relative;
+  padding-left: 3.25rem;
+  padding-right: 1rem;
+}
+.margen-cuaderno::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.5rem;
+  width: 1px;
+  background-color: var(--color-fiado);
+  opacity: 0.55;
+}
+
+/* Doble subrayado "contable" para el total del cuaderno. */
+.subrayado-doble {
+  display: inline-block;
+  border-bottom: 3px double var(--color-ink);
+  padding-bottom: 2px;
+}
+
+/* Raya de esfero que tacha un nombre/monto cuando el saldo queda en cero.
+   Sin data-animar, la raya ya está dibujada (estado persistido). Con
+   data-animar="true", se dibuja de izquierda a derecha una sola vez. */
+.raya-pagado {
+  position: relative;
+}
+.raya-pagado::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background-color: currentColor;
+  opacity: 0.6;
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.raya-pagado[data-animar="true"]::after {
+  animation: dibujar-raya 400ms ease-out;
+}
+
+/* Panel que sube desde abajo (modales y paneles de fiar/abonar). */
+.hoja-modal {
+  animation: aparecer-hoja 220ms ease-out;
+}
+
+@keyframes dibujar-raya {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes aparecer-hoja {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
