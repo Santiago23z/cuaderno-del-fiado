@@ -50,10 +50,12 @@ export default function HomePage() {
       <Letrero nombre={nombreLetrero} onEditar={() => setNombreModalOpen(true)} />
 
       <main className="mx-auto flex w-full max-w-[30rem] flex-1 flex-col gap-6 px-4 py-6 pb-40">
-        <header className="flex items-center justify-between border-b-2 border-black pb-3">
-          <p className="text-base font-bold text-ink">Me deben</p>
-          <p className="text-3xl font-bold tabular-nums text-fiado">{formatCOP(total)}</p>
-        </header>
+        {clients.length > 0 && (
+          <header className="flex items-center justify-between border-b-2 border-black pb-3">
+            <p className="text-base font-bold text-ink">Me deben</p>
+            <p className="text-4xl font-bold tabular-nums text-fiado">{formatCOP(total)}</p>
+          </header>
+        )}
 
         {clients.length === 0 ? (
           <EstadoVacio

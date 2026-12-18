@@ -58,19 +58,27 @@ body {
 }
 
 /* Letras del letrero: contorno negro grueso (relleno rojo) y una sombra
-   desplazada en azul, como las pintadas a mano en las tiendas de barrio. */
+   desplazada en azul, como las pintadas a mano en las tiendas de barrio.
+   El contorno y la sombra usan `em` para quedar proporcionales al tamaño
+   de letra (que cambia mucho entre un nombre corto y uno largo). El
+   `font-size` es un respaldo por si el navegador no soporta la unidad
+   `cqw` del tamaño en línea (lib/letrero.ts); con soporte, el estilo en
+   línea siempre gana. */
 .letrero-nombre {
   color: #d7261e;
-  -webkit-text-stroke: 2px #000000;
-  text-shadow: 4px 4px 0 #1f4fb8;
+  font-size: 2.5rem;
+  -webkit-text-stroke: 0.045em #000000;
+  text-shadow: 0.06em 0.06em 0 #1f4fb8;
 }
 
 /* Versión más chica para el mini letrero de la pantalla de cliente: mismo
-   efecto, trazos más finos para que no se vuelva un borrón a tamaño chico. */
+   efecto, trazos un poco más finos para que no se vuelva un borrón a
+   tamaño chico. */
 .letrero-nombre-compacto {
   color: #d7261e;
-  -webkit-text-stroke: 1px #000000;
-  text-shadow: 2px 2px 0 #1f4fb8;
+  font-size: 1.5rem;
+  -webkit-text-stroke: 0.035em #000000;
+  text-shadow: 0.05em 0.05em 0 #1f4fb8;
 }
 
 /* Raya de esfero que tacha un nombre/monto cuando el saldo queda en cero.

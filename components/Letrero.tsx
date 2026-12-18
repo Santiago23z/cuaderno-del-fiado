@@ -18,8 +18,17 @@ export default function Letrero({ nombre, compact = false, onEditar, volverHref 
   const mostrarFilaSuperior = Boolean(volverHref || onEditar);
 
   return (
-    <div className={`w-full border-b-[3px] border-black bg-amarillo ${compact ? "py-3" : "py-5"}`}>
-      <div className="mx-auto max-w-[30rem] px-4">
+    <div className={`relative w-full border-b-[3px] border-black bg-amarillo ${compact ? "py-3" : "py-6 sm:py-8"}`}>
+      {/* Filete: línea fina pintada como marco interior, a unos 8-12px del
+          borde, como en los letreros reales de tienda de barrio. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute border-2 border-fiado ${compact ? "inset-2" : "inset-2 sm:inset-3"}`}
+      />
+
+      <div
+        className={`mx-auto px-4 [container-type:inline-size] ${compact ? "max-w-[30rem]" : "max-w-4xl sm:px-8"}`}
+      >
         {mostrarFilaSuperior && (
           <div className="mb-1 flex items-center justify-between gap-2">
             {volverHref ? (
@@ -38,7 +47,20 @@ export default function Letrero({ nombre, compact = false, onEditar, volverHref 
                 onClick={onEditar}
                 className="flex min-h-11 items-center gap-1 text-xs font-bold text-black/70 underline underline-offset-2"
               >
-                ✏️ Cambiar nombre
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+                </svg>
+                Cambiar nombre
               </button>
             )}
           </div>

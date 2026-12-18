@@ -43,3 +43,4 @@ next-env.d.ts
 # herramientas locales de diseño (Impeccable / Claude Code)
 .claude/
 .impeccable/
+.taste-skill/

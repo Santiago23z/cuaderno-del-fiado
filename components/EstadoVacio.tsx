@@ -37,11 +37,11 @@ export default function EstadoVacio({
     };
 
     return (
-      <div className="flex flex-col items-center gap-4 border-2 border-black px-6 py-10 text-center">
-        <p className="text-xl font-bold text-ink">¿Cómo se llama tu tienda?</p>
+      <div className="flex flex-col items-start gap-3 py-6">
+        <p className="text-xl font-bold text-ink sm:text-2xl">¿Cómo se llama tu tienda?</p>
         <p className="text-ink-muted">Escríbelo y mira cómo se pinta el letrero de arriba.</p>
         <form onSubmit={handleSubmit} className="mt-2 flex w-full flex-col gap-3">
-          <div className="text-left">
+          <div>
             <label htmlFor="nombre-tienda-inicial" className="sr-only">
               Nombre de tu tienda
             </label>
@@ -57,7 +57,7 @@ export default function EstadoVacio({
                 if (error) setError(undefined);
               }}
               placeholder="Ej: Tienda La Esquina"
-              className="w-full rounded border-2 border-black px-4 py-3 text-ink outline-none"
+              className="w-full rounded border-2 border-black px-4 py-3 text-2xl text-ink outline-none"
               aria-invalid={Boolean(error)}
               aria-describedby={error ? "nombre-tienda-inicial-error" : undefined}
             />
@@ -79,8 +79,8 @@ export default function EstadoVacio({
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 border-2 border-black px-6 py-10 text-center">
-      <p className="text-xl font-bold text-ink">Tu cuaderno está en blanco</p>
+    <div className="flex flex-col items-start gap-3 py-6">
+      <p className="text-xl font-bold text-ink sm:text-2xl">Tu cuaderno está en blanco</p>
       <p className="text-ink-muted">Anota a quién le fías y cuánto. Nosotros sumamos.</p>
       <div className="mt-2 flex w-full flex-col gap-3">
         <button
