@@ -56,7 +56,7 @@ export default function EstadoVacio({
                 onDraftChange(e.target.value);
                 if (error) setError(undefined);
               }}
-              placeholder="Ej: Tienda La Esquina"
+              placeholder="Ej: La Esquina"
               className="w-full rounded-md border border-line bg-paper px-4 py-3 text-2xl text-ink outline-none"
               aria-invalid={Boolean(error)}
               aria-describedby={error ? "nombre-tienda-inicial-error" : undefined}

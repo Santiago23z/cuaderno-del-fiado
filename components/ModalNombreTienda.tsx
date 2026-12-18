@@ -43,7 +43,7 @@ export default function ModalNombreTienda({ open, nombreActual, onClose, onSubmi
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
             maxLength={28}
-            placeholder="Ej: Tienda La Esquina"
+            placeholder="Ej: La Esquina"
             className="w-full rounded-md border border-line bg-paper px-4 py-3 text-ink outline-none"
             aria-invalid={Boolean(error)}
             aria-describedby={error ? "nombre-tienda-error" : undefined}

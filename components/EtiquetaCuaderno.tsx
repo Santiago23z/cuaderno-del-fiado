@@ -23,11 +23,11 @@ export default function EtiquetaCuaderno({ nombre, onEditar }: EtiquetaCuadernoP
 
   return (
     <div className="rounded-[10px] border-2 border-ink bg-white px-3 py-3 sm:px-4">
-      <p className="text-xs font-bold uppercase tracking-wide text-ink-muted">Cuaderno del fiado</p>
+      <p className="text-sm text-ink-muted">Cuaderno del fiado</p>
 
       <div className="mt-2 flex items-end justify-between gap-2">
         <p className="min-w-0 flex-1 break-words leading-none text-ink">
-          <span className="mr-1 align-middle text-sm font-bold text-ink-muted">Tienda:</span>
+          <span className="mr-2 align-middle text-sm text-ink-muted">Tienda:</span>
           {!vacio && (
             <span className="align-middle font-hand" style={{ fontSize: getLetreroFontSize(nombre) }}>
               {nombre}
