@@ -1,4 +1,5 @@
 import { formatCOP } from "./money.ts";
+import { NOMBRE_TIENDA_DEFAULT } from "./tienda.ts";
 
 /**
  * Gets the name to greet the client by: just the first name ("María Pérez"
@@ -17,10 +18,16 @@ export function extractFirstName(fullName: string): string {
   return first;
 }
 
-/** Friendly collection message sent to the client. */
-export function buildWhatsAppMessage(name: string, balance: number): string {
+/**
+ * Friendly collection message sent to the client. Uses the store's own
+ * name when the owner has set one; falls back to "la tienda" when it's
+ * still the untouched default ("Mi tienda") or empty.
+ */
+export function buildWhatsAppMessage(name: string, balance: number, tiendaNombre: string): string {
   const firstName = extractFirstName(name);
-  return `Hola ${firstName}, ¿cómo va todo? Te recuerdo que en la tienda quedó un saldo de ${formatCOP(
+  const trimmedTienda = tiendaNombre.trim();
+  const lugar = !trimmedTienda || trimmedTienda === NOMBRE_TIENDA_DEFAULT ? "la tienda" : trimmedTienda;
+  return `Hola ${firstName}, ¿cómo va todo? Te recuerdo que en ${lugar} quedó un saldo de ${formatCOP(
     balance
   )}. Cuando puedas pasas. ¡Gracias!`;
 }
@@ -29,8 +36,13 @@ export function buildWhatsAppMessage(name: string, balance: number): string {
  * Builds a wa.me link. If there's no valid 10-digit phone, falls back to a
  * link with no fixed recipient so the user can still pick a contact.
  */
-export function buildWhatsAppLink(phone: string | undefined, name: string, balance: number): string {
-  const message = buildWhatsAppMessage(name, balance);
+export function buildWhatsAppLink(
+  phone: string | undefined,
+  name: string,
+  balance: number,
+  tiendaNombre: string
+): string {
+  const message = buildWhatsAppMessage(name, balance, tiendaNombre);
   const encoded = encodeURIComponent(message);
   const digits = (phone ?? "").replace(/\D/g, "");
 

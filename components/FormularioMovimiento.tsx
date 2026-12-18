@@ -54,14 +54,14 @@ export default function FormularioMovimiento({ type, balance, onSubmit }: Formul
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Ej: 2 panes y una leche"
-          className="w-full rounded-md border border-line bg-paper px-4 py-3 text-ink outline-none"
+          className="w-full rounded border-2 border-black bg-paper px-4 py-3 text-ink outline-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className={`mt-2 flex min-h-11 items-center justify-center rounded-md px-4 py-3 font-medium text-paper-light transition-opacity hover:opacity-90 disabled:opacity-60 motion-reduce:transition-none ${
+        className={`mt-2 flex min-h-11 items-center justify-center rounded border-2 border-black px-4 py-3 font-bold text-paper-light transition-opacity hover:opacity-90 disabled:opacity-60 motion-reduce:transition-none ${
           type === "fiado" ? "bg-fiado" : "bg-abono"
         }`}
       >

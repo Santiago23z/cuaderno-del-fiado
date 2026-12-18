@@ -6,6 +6,7 @@ import {
   validatePhone,
   validateFiado,
   validateAbono,
+  validateNombreTienda,
 } from "./validation.ts";
 
 test("isValidColombianPhone accepts exactly 10 digits", () => {
@@ -39,4 +40,15 @@ test("validateAbono rejects amounts that would leave a negative balance", () => 
   assert.equal(validateAbono(10000, 10000).valid, true);
   assert.equal(validateAbono(10000, 10001).valid, false);
   assert.equal(validateAbono(10000, 0).valid, false);
+});
+
+test("validateNombreTienda requires a non-empty name", () => {
+  assert.equal(validateNombreTienda("Tienda La Esquina").valid, true);
+  assert.equal(validateNombreTienda("   ").valid, false);
+  assert.equal(validateNombreTienda("").valid, false);
+});
+
+test("validateNombreTienda rejects names longer than 28 characters", () => {
+  assert.equal(validateNombreTienda("A".repeat(28)).valid, true);
+  assert.equal(validateNombreTienda("A".repeat(29)).valid, false);
 });

@@ -46,3 +46,15 @@ export function validateAbono(currentBalance: number, amount: number): Validatio
   }
   return { valid: true };
 }
+
+/** The store name painted on the sign: required, max 28 characters. */
+export function validateNombreTienda(nombre: string): ValidationResult {
+  const trimmed = nombre.trim();
+  if (!trimmed) {
+    return { valid: false, error: "Escribe el nombre de tu tienda." };
+  }
+  if (trimmed.length > 28) {
+    return { valid: false, error: "Máximo 28 caracteres." };
+  }
+  return { valid: true };
+}

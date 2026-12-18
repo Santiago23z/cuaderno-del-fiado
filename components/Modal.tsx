@@ -30,7 +30,7 @@ export default function Modal({ open, title, onClose, children }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="hoja-modal w-full max-w-md rounded-t-md border-t border-line bg-paper-light p-5 shadow-sm sm:rounded-md sm:border"
+        className="hoja-modal w-full max-w-[30rem] rounded-t border-2 border-b-0 border-black bg-white p-5 sm:rounded sm:border-b-2"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between gap-4">
@@ -41,7 +41,7 @@ export default function Modal({ open, title, onClose, children }: ModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-2xl text-ink-light transition-colors hover:bg-ink/5 motion-reduce:transition-none"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded text-2xl text-ink-light transition-colors hover:bg-ink/5 motion-reduce:transition-none"
           >
             ×
           </button>

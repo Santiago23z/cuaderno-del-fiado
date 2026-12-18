@@ -25,6 +25,10 @@ The app is an installable PWA that keeps working after the first visit, even wit
 - A hand-written service worker (`public/sw.js`, no library) precaches the app shell, serves navigations network-first with an offline fallback to the cached shell, and serves hashed Next.js static assets (`/_next/static/`) cache-first.
 - The service worker is only registered in production, from a small client component, so local development never serves stale files.
 
+## Design
+
+The visual language is the hand-painted store sign ("letrero") of a Colombian corner store, not a notebook: a full-width yellow sign (`#FFCC00`) at the top with the store's name in thick block letters (**Bungee**, red fill, black outline, blue offset shadow) and the classic rotulista tagline "Hoy no se fía, mañana sí" in **Yellowtail** script underneath. Everything below is a plain white wall — a flat, high-contrast list (black hairlines, no cards, no shadows) set in **Atkinson Hyperlegible**, with debt in sign-red and payments in sign-green. A fixed blue "zócalo" (the painted baseboard every tienda wall has) anchors the bottom of the screen with the main action button and the credits. The owner names their own store the first time they open the app, typing it live into the sign — the one bit of real motion in the whole app, besides the pen stroke that crosses out a paid-off name.
+
 ## Stack
 
 - Next.js 16 (App Router)

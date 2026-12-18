@@ -23,22 +23,16 @@ export default function ClienteCard({ client }: ClienteCardProps) {
   return (
     <Link
       href={`/cliente/${client.id}`}
-      className="flex min-h-11 items-center justify-between gap-3 border-b border-line py-3 last:border-b-0"
+      className="flex min-h-11 items-start justify-between gap-3 border-b border-line py-3 last:border-b-0"
     >
-      <div className="min-w-0">
-        <p className={`truncate font-hand text-xl text-ink ${pagado ? "raya-pagado inline-block" : ""}`}>
+      <div className="min-w-0 pt-0.5">
+        <p className={`truncate text-lg font-bold text-ink ${pagado ? "raya-pagado inline-block" : ""}`}>
           {client.name}
         </p>
-        <p className={`text-xs ${pagado ? "font-medium text-abono" : "text-ink-muted"}`}>
-          {pagado ? "Pagado" : lastFiadoText}
-        </p>
+        {!pagado && <p className="mt-0.5 text-sm text-ink-muted">{lastFiadoText}</p>}
       </div>
-      <p
-        className={`shrink-0 font-hand text-2xl ${
-          pagado ? "raya-pagado inline-block text-ink-muted" : "text-fiado"
-        }`}
-      >
-        {formatCOP(balance)}
+      <p className={`shrink-0 pt-0.5 text-lg font-bold tabular-nums ${pagado ? "text-abono" : "text-fiado"}`}>
+        {pagado ? "Pagado" : formatCOP(balance)}
       </p>
     </Link>
   );

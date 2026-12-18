@@ -4,11 +4,14 @@ import { use, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useClientes } from "@/hooks/useClientes";
+import { useTienda } from "@/hooks/useTienda";
 import ModalCliente from "@/components/ModalCliente";
 import ModalConfirmarEliminar from "@/components/ModalConfirmarEliminar";
 import PanelMovimiento from "@/components/PanelMovimiento";
 import HistorialMovimientos from "@/components/HistorialMovimientos";
 import BotonWhatsApp from "@/components/BotonWhatsApp";
+import Letrero from "@/components/Letrero";
+import Zocalo from "@/components/Zocalo";
 import { getClientBalance } from "@/lib/balance";
 import { formatCOP } from "@/lib/money";
 import type { MovementType } from "@/lib/types";
@@ -21,6 +24,7 @@ export default function ClienteDetallePage({ params }: ClienteDetallePageProps) 
   const { id } = use(params);
   const router = useRouter();
   const { clients, ready, updateClient, deleteClient, addMovement } = useClientes();
+  const { nombre: nombreTienda, ready: tiendaReady } = useTienda();
 
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -43,87 +47,99 @@ export default function ClienteDetallePage({ params }: ClienteDetallePageProps) 
     prevBalanceRef.current = balance;
   }, [balance, client]);
 
-  if (!ready) {
+  if (!ready || !tiendaReady) {
     return (
-      <main className="margen-cuaderno mx-auto flex w-full max-w-md flex-1 items-center justify-center py-6">
-        <p className="text-ink-muted">Cargando...</p>
-      </main>
+      <div className="flex min-h-full flex-1 flex-col">
+        <Letrero nombre={nombreTienda} compact volverHref="/" />
+        <main className="mx-auto flex w-full max-w-[30rem] flex-1 items-center justify-center px-4 py-6">
+          <p className="text-ink-muted">Cargando...</p>
+        </main>
+        <Zocalo />
+      </div>
     );
   }
 
   if (!client) {
     return (
-      <main className="margen-cuaderno mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-4 py-6 text-center">
-        <p className="text-xl font-bold text-ink">No encontramos a este cliente</p>
-        <p className="text-ink-light">Puede que ya lo hayas eliminado.</p>
-        <Link href="/" className="font-medium text-ink underline underline-offset-2">
-          Volver al cuaderno
-        </Link>
-      </main>
+      <div className="flex min-h-full flex-1 flex-col">
+        <Letrero nombre={nombreTienda} compact volverHref="/" />
+        <main className="mx-auto flex w-full max-w-[30rem] flex-1 flex-col items-center justify-center gap-4 px-4 py-6 text-center">
+          <p className="text-xl font-bold text-ink">No encontramos a este cliente</p>
+          <p className="text-ink-muted">Puede que ya lo hayas eliminado.</p>
+          <Link href="/" className="font-bold text-ink underline underline-offset-2">
+            Volver al cuaderno
+          </Link>
+        </main>
+        <Zocalo />
+      </div>
     );
   }
 
   return (
-    <main className="margen-cuaderno mx-auto flex w-full max-w-md flex-1 flex-col gap-6 py-6">
-      <Link href="/" className="text-sm font-medium text-ink-light hover:text-ink">
-        Volver
-      </Link>
+    <div className="flex min-h-full flex-1 flex-col">
+      <Letrero nombre={nombreTienda} compact volverHref="/" />
 
-      <header>
-        <p
-          className={`font-hand text-3xl text-ink ${pagado ? "raya-pagado inline-block" : ""}`}
-          data-animar={pagado && justPaid ? "true" : undefined}
-        >
-          {client.name}
-        </p>
-        {pagado ? (
-          <p className="mt-2 text-sm font-medium text-abono">Pagado</p>
-        ) : (
-          <>
-            <p className="mt-2 text-sm text-ink-muted">Debe</p>
-            <p className="font-hand text-5xl text-fiado">{formatCOP(balance)}</p>
-          </>
+      <main className="mx-auto flex w-full max-w-[30rem] flex-1 flex-col gap-6 px-4 py-6 pb-32">
+        <header>
+          <p
+            className={`text-3xl font-bold text-ink ${pagado ? "raya-pagado inline-block" : ""}`}
+            data-animar={pagado && justPaid ? "true" : undefined}
+          >
+            {client.name}
+          </p>
+          {pagado ? (
+            <p className="mt-2 text-sm font-bold text-abono">Pagado</p>
+          ) : (
+            <>
+              <p className="mt-2 text-sm text-ink-muted">Debe</p>
+              <p className="text-4xl font-bold tabular-nums text-fiado">{formatCOP(balance)}</p>
+            </>
+          )}
+        </header>
+
+        <div className="flex gap-3">
+          <button
+            type="button"
+            onClick={() => setPanelType("fiado")}
+            className="flex min-h-11 flex-1 items-center justify-center rounded border-2 border-black bg-fiado px-4 py-3 font-bold text-paper-light transition-opacity hover:opacity-90 motion-reduce:transition-none"
+          >
+            Fiar
+          </button>
+          <button
+            type="button"
+            onClick={() => setPanelType("abono")}
+            disabled={balance <= 0}
+            title={balance <= 0 ? "Este cliente no tiene saldo pendiente" : undefined}
+            className="flex min-h-11 flex-1 items-center justify-center rounded border-2 border-black bg-abono px-4 py-3 font-bold text-paper-light transition-opacity hover:opacity-90 disabled:opacity-40 motion-reduce:transition-none"
+          >
+            Abonar
+          </button>
+        </div>
+
+        {!pagado && (
+          <BotonWhatsApp phone={client.phone} name={client.name} balance={balance} tiendaNombre={nombreTienda} />
         )}
-      </header>
 
-      <div className="flex gap-3">
-        <button
-          type="button"
-          onClick={() => setPanelType("fiado")}
-          className="flex min-h-11 flex-1 items-center justify-center rounded-md bg-fiado px-4 py-3 font-medium text-paper-light transition-opacity hover:opacity-90 motion-reduce:transition-none"
-        >
-          Fiar
-        </button>
-        <button
-          type="button"
-          onClick={() => setPanelType("abono")}
-          disabled={balance <= 0}
-          title={balance <= 0 ? "Este cliente no tiene saldo pendiente" : undefined}
-          className="flex min-h-11 flex-1 items-center justify-center rounded-md bg-abono px-4 py-3 font-medium text-paper-light transition-opacity hover:opacity-90 disabled:opacity-40 motion-reduce:transition-none"
-        >
-          Abonar
-        </button>
-      </div>
+        <section>
+          <h2 className="mb-3 text-lg font-bold text-ink">Historial</h2>
+          <HistorialMovimientos movements={client.movements} />
+        </section>
 
-      {!pagado && <BotonWhatsApp phone={client.phone} name={client.name} balance={balance} />}
+        <div className="mt-2 flex justify-between gap-3 border-t-2 border-black pt-4 text-sm">
+          <button type="button" onClick={() => setEditOpen(true)} className="font-bold text-ink underline underline-offset-2">
+            Editar cliente
+          </button>
+          <button
+            type="button"
+            onClick={() => setDeleteOpen(true)}
+            className="font-bold text-danger underline underline-offset-2"
+          >
+            Eliminar cliente
+          </button>
+        </div>
+      </main>
 
-      <section>
-        <h2 className="mb-3 text-lg font-bold text-ink">Historial</h2>
-        <HistorialMovimientos movements={client.movements} />
-      </section>
-
-      <div className="mt-2 flex justify-between gap-3 border-t border-line pt-4 text-sm">
-        <button type="button" onClick={() => setEditOpen(true)} className="font-medium text-ink underline underline-offset-2">
-          Editar cliente
-        </button>
-        <button
-          type="button"
-          onClick={() => setDeleteOpen(true)}
-          className="font-medium text-danger underline underline-offset-2"
-        >
-          Eliminar cliente
-        </button>
-      </div>
+      <Zocalo />
 
       <ModalCliente
         open={editOpen}
@@ -156,6 +172,6 @@ export default function ClienteDetallePage({ params }: ClienteDetallePageProps) 
           setPanelType(null);
         }}
       />
-    </main>
+    </div>
   );
 }
