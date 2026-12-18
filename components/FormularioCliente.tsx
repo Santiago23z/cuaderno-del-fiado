@@ -49,7 +49,7 @@ export default function FormularioCliente({ mode, initialData, onSubmit }: Formu
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Ej: Don Jorge"
-          className="w-full rounded border-2 border-black bg-paper px-4 py-3 text-ink outline-none"
+          className="w-full rounded-md border border-line bg-paper px-4 py-3 text-ink outline-none"
           aria-invalid={Boolean(nameError)}
           aria-describedby={nameError ? "nombre-cliente-error" : undefined}
         />
@@ -72,7 +72,7 @@ export default function FormularioCliente({ mode, initialData, onSubmit }: Formu
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder="3001234567"
-          className="w-full rounded border-2 border-black bg-paper px-4 py-3 text-ink outline-none"
+          className="w-full rounded-md border border-line bg-paper px-4 py-3 text-ink outline-none"
           aria-invalid={Boolean(phoneError)}
           aria-describedby={phoneError ? "celular-cliente-error" : undefined}
         />
@@ -86,7 +86,7 @@ export default function FormularioCliente({ mode, initialData, onSubmit }: Formu
       <button
         type="submit"
         disabled={submitting}
-        className="mt-2 flex min-h-11 items-center justify-center rounded border-2 border-black bg-ink px-4 py-3 font-bold text-paper-light transition-opacity hover:opacity-90 disabled:opacity-60 motion-reduce:transition-none"
+        className="mt-2 flex min-h-11 items-center justify-center rounded-md bg-ink px-4 py-3 font-medium text-paper-light transition-opacity hover:opacity-90 disabled:opacity-60 motion-reduce:transition-none"
       >
         {mode === "add" ? "Anotar cliente" : "Guardar cambios"}
       </button>

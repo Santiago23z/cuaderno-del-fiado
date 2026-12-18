@@ -7,11 +7,9 @@ import ClienteCard from "@/components/ClienteCard";
 import ModalCliente from "@/components/ModalCliente";
 import ModalNombreTienda from "@/components/ModalNombreTienda";
 import EstadoVacio from "@/components/EstadoVacio";
-import Letrero from "@/components/Letrero";
-import Zocalo from "@/components/Zocalo";
+import EtiquetaCuaderno from "@/components/EtiquetaCuaderno";
 import { getTotalBalance, sortClientsByBalance } from "@/lib/balance";
 import { formatCOP } from "@/lib/money";
-import { NOMBRE_TIENDA_DEFAULT } from "@/lib/tienda";
 
 export default function HomePage() {
   const { clients, ready, addClient, loadExample } = useClientes();
@@ -31,29 +29,35 @@ export default function HomePage() {
 
   const listo = ready && tiendaReady;
   const mostrarOnboarding = listo && !hasStoredName && clients.length === 0;
-  const nombreLetrero = mostrarOnboarding ? draftNombre.trim() || NOMBRE_TIENDA_DEFAULT : nombre;
+  // Mientras el dueño escribe el nombre por primera vez, la etiqueta se
+  // actualiza en vivo con cada letra; si todavía no ha escrito nada, se
+  // queda en blanco esperando (ver EtiquetaCuaderno).
+  const nombreEtiqueta = mostrarOnboarding ? draftNombre : nombre;
 
   if (!listo) {
     return (
-      <div className="flex min-h-full flex-1 flex-col">
-        <Letrero nombre={NOMBRE_TIENDA_DEFAULT} />
-        <main className="mx-auto flex w-full max-w-[30rem] flex-1 items-center justify-center px-4 py-6">
+      <div className="margen-cuaderno mx-auto flex w-full max-w-[30rem] flex-1 flex-col">
+        <div className="pt-4">
+          <EtiquetaCuaderno nombre="" />
+        </div>
+        <main className="flex flex-1 items-center justify-center py-6">
           <p className="text-ink-muted">Cargando tu cuaderno...</p>
         </main>
-        <Zocalo />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-full flex-1 flex-col">
-      <Letrero nombre={nombreLetrero} onEditar={() => setNombreModalOpen(true)} />
+    <div className="margen-cuaderno mx-auto flex w-full max-w-[30rem] flex-1 flex-col">
+      <div className="pt-4">
+        <EtiquetaCuaderno nombre={nombreEtiqueta} onEditar={hasStoredName ? () => setNombreModalOpen(true) : undefined} />
+      </div>
 
-      <main className="mx-auto flex w-full max-w-[30rem] flex-1 flex-col gap-6 px-4 py-6 pb-40">
+      <main className="flex flex-1 flex-col gap-6 py-6 pb-28">
         {clients.length > 0 && (
-          <header className="flex items-center justify-between border-b-2 border-black pb-3">
-            <p className="text-base font-bold text-ink">Me deben</p>
-            <p className="text-4xl font-bold tabular-nums text-fiado">{formatCOP(total)}</p>
+          <header className="flex items-center justify-between border-b-2 border-ink pb-3">
+            <p className="text-sm text-ink-muted">Me deben</p>
+            <p className="subrayado-doble font-hand text-5xl text-ink">{formatCOP(total)}</p>
           </header>
         )}
 
@@ -65,7 +69,7 @@ export default function HomePage() {
               if (!hasStoredName) setNombre("Tienda La Esquina");
               loadExample();
             }}
-            onPintarLetrero={(nuevoNombre) => setNombre(nuevoNombre)}
+            onGuardarNombre={(nuevoNombre) => setNombre(nuevoNombre)}
             onDraftChange={setDraftNombre}
           />
         ) : (
@@ -80,7 +84,7 @@ export default function HomePage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar cliente"
-                className="min-h-11 w-full rounded border-2 border-black bg-paper px-4 py-2 text-ink outline-none"
+                className="min-h-11 w-full rounded-md border border-line bg-paper px-4 py-2 text-ink outline-none"
               />
             </div>
 
@@ -99,17 +103,19 @@ export default function HomePage() {
         )}
       </main>
 
-      <Zocalo>
-        {clients.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setModalOpen(true)}
-            className="flex min-h-11 w-full items-center justify-center rounded border-2 border-black bg-amarillo px-4 py-3 font-bold text-black transition-opacity hover:opacity-90 motion-reduce:transition-none"
-          >
-            Anotar cliente nuevo
-          </button>
-        )}
-      </Zocalo>
+      {clients.length > 0 && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper">
+          <div className="mx-auto max-w-[30rem] px-4 pt-3" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
+            <button
+              type="button"
+              onClick={() => setModalOpen(true)}
+              className="flex min-h-11 w-full items-center justify-center rounded-md bg-ink px-4 py-3 font-medium text-paper-light transition-opacity hover:opacity-90 motion-reduce:transition-none"
+            >
+              Anotar cliente nuevo
+            </button>
+          </div>
+        </div>
+      )}
 
       <ModalCliente
         open={modalOpen}

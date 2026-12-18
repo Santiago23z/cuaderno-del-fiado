@@ -44,7 +44,7 @@ export default function ModalNombreTienda({ open, nombreActual, onClose, onSubmi
             onChange={(e) => setNombre(e.target.value)}
             maxLength={28}
             placeholder="Ej: Tienda La Esquina"
-            className="w-full rounded border-2 border-black bg-white px-4 py-3 text-black outline-none"
+            className="w-full rounded-md border border-line bg-paper px-4 py-3 text-ink outline-none"
             aria-invalid={Boolean(error)}
             aria-describedby={error ? "nombre-tienda-error" : undefined}
           />
@@ -56,9 +56,9 @@ export default function ModalNombreTienda({ open, nombreActual, onClose, onSubmi
         </div>
         <button
           type="submit"
-          className="flex min-h-11 items-center justify-center rounded border-2 border-black bg-amarillo px-4 py-3 font-bold text-black transition-opacity hover:opacity-90 motion-reduce:transition-none"
+          className="flex min-h-11 items-center justify-center rounded-md bg-ink px-4 py-3 font-medium text-paper-light transition-opacity hover:opacity-90 motion-reduce:transition-none"
         >
-          Pintar letrero
+          Guardar nombre
         </button>
       </form>
     </Modal>

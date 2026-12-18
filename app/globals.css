@@ -1,40 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
+  --background: #fcfcf9;
+  --foreground: #1e3a8a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* Letrero pintado a mano: colores planos de rotulista de tienda de barrio. */
-  --color-amarillo: #ffcc00;
-  --color-azul: #1f4fb8;
-
-  /* Pared blanca de cal + tinta negra de las letras del resto de la app. */
-  --color-paper: #ffffff;
+  /* Paleta "cuaderno de tienda": papel, tinta de esfero y margen rojo. */
+  --color-paper: #fcfcf9;
   --color-paper-light: #ffffff;
-  --color-ink: #000000;
-  --color-ink-light: #555555;
-  --color-ink-muted: #555555;
-  --color-line: rgb(0 0 0 / 15%);
+  --color-ink: #1e3a8a;
+  --color-ink-light: #475a6b;
+  --color-ink-muted: #5b6472;
+  --color-line: #d6e2f0;
 
-  /* Deuda en rojo de rótulo, abonos en verde. */
-  --color-fiado: #d7261e;
-  --color-fiado-dark: #b31f18;
-  --color-abono: #0f8a4b;
-  --color-abono-dark: #0c6e3c;
-  --color-danger: #d7261e;
-  --color-danger-dark: #b31f18;
+  /* Lo que deben usa el rojo del margen; los abonos, verde. */
+  --color-fiado: #c81e2b;
+  --color-fiado-dark: #9c1721;
+  --color-abono: #15803d;
+  --color-abono-dark: #0f6530;
 
-  /* Solo para el ícono/borde del botón de WhatsApp. */
-  --color-whatsapp: #25d366;
+  /* Eliminar/errores comparten el rojo del margen. */
+  --color-danger: #c81e2b;
+  --color-danger-dark: #9c1721;
 
   --font-sans: var(--font-atkinson);
-  --font-letrero: var(--font-bungee);
-  --font-eslogan: var(--font-yellowtail);
+  --font-hand: var(--font-patrick);
 }
 
 html {
@@ -48,6 +42,11 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   line-height: 1.5;
+  /* Hoja cuadriculada: líneas finas cada 24px, en horizontal y vertical. */
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 23px, var(--color-line) 23px, var(--color-line) 24px),
+    repeating-linear-gradient(to right, transparent 0, transparent 23px, var(--color-line) 23px, var(--color-line) 24px);
+  background-attachment: local;
 }
 
 /* Foco de teclado visible en toda la app, sin importar qué utilidad de
@@ -57,28 +56,28 @@ body {
   outline-offset: 2px;
 }
 
-/* Letras del letrero: contorno negro grueso (relleno rojo) y una sombra
-   desplazada en azul, como las pintadas a mano en las tiendas de barrio.
-   El contorno y la sombra usan `em` para quedar proporcionales al tamaño
-   de letra (que cambia mucho entre un nombre corto y uno largo). El
-   `font-size` es un respaldo por si el navegador no soporta la unidad
-   `cqw` del tamaño en línea (lib/letrero.ts); con soporte, el estilo en
-   línea siempre gana. */
-.letrero-nombre {
-  color: #d7261e;
-  font-size: 2.5rem;
-  -webkit-text-stroke: 0.045em #000000;
-  text-shadow: 0.06em 0.06em 0 #1f4fb8;
+/* Margen rojo vertical del cuaderno, a lo largo de toda la hoja. */
+.margen-cuaderno {
+  position: relative;
+  padding-left: 3.25rem;
+  padding-right: 1rem;
+}
+.margen-cuaderno::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.5rem;
+  width: 1px;
+  background-color: var(--color-fiado);
+  opacity: 0.55;
 }
 
-/* Versión más chica para el mini letrero de la pantalla de cliente: mismo
-   efecto, trazos un poco más finos para que no se vuelva un borrón a
-   tamaño chico. */
-.letrero-nombre-compacto {
-  color: #d7261e;
-  font-size: 1.5rem;
-  -webkit-text-stroke: 0.035em #000000;
-  text-shadow: 0.05em 0.05em 0 #1f4fb8;
+/* Doble subrayado "contable" para el total del cuaderno. */
+.subrayado-doble {
+  display: inline-block;
+  border-bottom: 3px double var(--color-ink);
+  padding-bottom: 2px;
 }
 
 /* Raya de esfero que tacha un nombre/monto cuando el saldo queda en cero.

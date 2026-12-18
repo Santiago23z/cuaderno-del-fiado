@@ -5,7 +5,7 @@
 // - Static Next.js assets (/_next/static/): cache-first, since they're hashed
 //   and never change once built.
 
-const CACHE_NAME = "fiado-shell-v3";
+const CACHE_NAME = "fiado-shell-v4";
 const SHELL_URLS = ["/"];
 
 self.addEventListener("install", (event) => {

@@ -6,69 +6,59 @@ import { CHAR_WIDTH_EM, getLetreroFontSize } from "./letrero.ts";
 const ROOT_FONT_PX = 17;
 
 /**
- * Resolves a `clamp(<min>rem, <ideal>cqw, <max>rem)` string to the font-size
- * (in px) a container of `containerPx` width would actually render, the
- * same way the browser's `clamp()` would once `cqw` is measured against the
- * sign's own container.
+ * Resolves a `clamp(<min>rem, <ideal>vw, <max>rem)` string to the font-size
+ * (in px) a given viewport width would actually render.
  */
-function resolvedFontPx(fontSize: string, containerPx: number): number {
-  const match = fontSize.match(/^clamp\(([\d.]+)rem, ([\d.]+)cqw, ([\d.]+)rem\)$/);
+function resolvedFontPx(fontSize: string, viewportPx: number): number {
+  const match = fontSize.match(/^clamp\(([\d.]+)rem, ([\d.]+)vw, ([\d.]+)rem\)$/);
   if (!match) throw new Error(`No se pudo leer el clamp: ${fontSize}`);
-  const [, minRem, idealCqw, maxRem] = match;
-  const idealPx = (Number(idealCqw) / 100) * containerPx;
+  const [, minRem, idealVw, maxRem] = match;
+  const idealPx = (Number(idealVw) / 100) * viewportPx;
   return Math.min(Math.max(idealPx, Number(minRem) * ROOT_FONT_PX), Number(maxRem) * ROOT_FONT_PX);
 }
 
-test("keeps near the max letter height for short names on a wide sign", () => {
-  const px = resolvedFontPx(getLetreroFontSize("Ana"), 900);
-  assert.equal(px, 7 * ROOT_FONT_PX);
+test("short names (up to 12 characters) get the biggest size bucket", () => {
+  assert.equal(getLetreroFontSize("A".repeat(12)), "clamp(2.25rem, 9vw, 3rem)");
 });
 
-test("compact keeps a smaller max letter height than the main sign", () => {
-  const px = resolvedFontPx(getLetreroFontSize("Ana", true), 450);
-  assert.equal(px, 3 * ROOT_FONT_PX);
+test("medium names (13 to 20 characters) get the medium size bucket", () => {
+  assert.equal(getLetreroFontSize("A".repeat(20)), "clamp(1.75rem, 7vw, 2.5rem)");
 });
 
-test("never drops below the minimum for very long names", () => {
-  const nombreLargo = "A".repeat(32);
-  const px = resolvedFontPx(getLetreroFontSize(nombreLargo), 288);
-  assert.equal(px, 0.85 * ROOT_FONT_PX);
+test("long names (21 to 28, the max allowed) get the smallest size bucket", () => {
+  assert.equal(getLetreroFontSize("A".repeat(28)), "clamp(1.375rem, 6vw, 2.125rem)");
 });
 
-test("compact minimum is smaller than the main sign's", () => {
-  const nombreLargo = "A".repeat(32);
-  const px = resolvedFontPx(getLetreroFontSize(nombreLargo, true), 288);
-  assert.equal(px, 0.7 * ROOT_FONT_PX);
+test("a blank name still resolves to a valid size (treated as length 1)", () => {
+  assert.equal(getLetreroFontSize("   "), "clamp(2.25rem, 9vw, 3rem)");
 });
 
-test("shrinks as the name gets longer, for a fixed sign width", () => {
-  const containerPx = 400;
-  const corto = resolvedFontPx(getLetreroFontSize("A".repeat(5)), containerPx);
-  const medio = resolvedFontPx(getLetreroFontSize("A".repeat(18)), containerPx);
-  const largo = resolvedFontPx(getLetreroFontSize("A".repeat(28)), containerPx);
-  assert.ok(corto >= medio, "un nombre corto debe ser >= que uno mediano");
-  assert.ok(medio >= largo, "un nombre mediano debe ser >= que uno largo");
+test("the max letter height shrinks as names get longer, on a wide screen", () => {
+  const corto = resolvedFontPx(getLetreroFontSize("A".repeat(5)), 1200);
+  const medio = resolvedFontPx(getLetreroFontSize("A".repeat(16)), 1200);
+  const largo = resolvedFontPx(getLetreroFontSize("A".repeat(28)), 1200);
+  assert.ok(corto > medio, "un nombre corto debe ser más grande que uno mediano");
+  assert.ok(medio > largo, "un nombre mediano debe ser más grande que uno largo");
 });
 
-test("fills most of the sign's width for a typical name, before the max caps it", () => {
-  const containerPx = 400;
-  const nombre = "MI TIENDA";
-  const px = resolvedFontPx(getLetreroFontSize(nombre), containerPx);
-  const anchoTexto = nombre.length * CHAR_WIDTH_EM * px;
-  assert.ok(anchoTexto / containerPx > 0.5, "debe ocupar más de la mitad del ancho del letrero");
-});
+test("never makes a single character wider than the label's own column on a 320px phone", () => {
+  // Resta el margen rojo del cuaderno (.margen-cuaderno: padding-left
+  // 3.25rem + padding-right 1rem) y el relleno propio de la etiqueta
+  // (components/EtiquetaCuaderno.tsx: px-3, 0.75rem a cada lado) del ancho
+  // total. El nombre puede pasar a una segunda línea (wrap), así que lo
+  // único que de verdad desbordaría horizontalmente es un carácter más
+  // ancho que esta columna.
+  const margenPx = 3.25 * ROOT_FONT_PX + 1 * ROOT_FONT_PX;
+  const etiquetaPaddingPx = 2 * 0.75 * ROOT_FONT_PX;
+  const disponiblePx = 320 - margenPx - etiquetaPaddingPx;
 
-test("never overflows a 320px phone for any name from 1 to 28 characters", () => {
-  const anchoDisponible = 320 - 2 * 16; // relleno horizontal del letrero (px-4, 16px por lado)
   for (let length = 1; length <= 28; length++) {
-    const nombre = "A".repeat(length);
-    for (const compact of [false, true]) {
-      const px = resolvedFontPx(getLetreroFontSize(nombre, compact), anchoDisponible);
-      const anchoTexto = length * CHAR_WIDTH_EM * px;
-      assert.ok(
-        anchoTexto <= anchoDisponible + 0.01,
-        `nombre de ${length} caracteres (compact=${compact}) desborda: ${anchoTexto.toFixed(1)}px > ${anchoDisponible}px`,
-      );
-    }
+    const fontSize = getLetreroFontSize("A".repeat(length));
+    const px = resolvedFontPx(fontSize, 320);
+    const anchoPorCaracter = px * CHAR_WIDTH_EM;
+    assert.ok(
+      anchoPorCaracter <= disponiblePx,
+      `un carácter a ${px.toFixed(1)}px (longitud ${length}) desborda la columna de ${disponiblePx.toFixed(1)}px`
+    );
   }
 });

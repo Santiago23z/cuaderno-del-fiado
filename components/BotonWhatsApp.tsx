@@ -15,7 +15,7 @@ export default function BotonWhatsApp({ phone, name, balance, tiendaNombre }: Bo
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex min-h-11 items-center justify-center gap-2 rounded border-2 px-4 py-3 font-bold text-ink transition-colors hover:bg-[#25D366]/10 motion-reduce:transition-none"
+      className="flex min-h-11 items-center justify-center gap-2 rounded-md border-2 px-4 py-3 font-medium text-ink transition-colors hover:bg-[#25D366]/10 motion-reduce:transition-none"
       style={{ borderColor: "#25D366" }}
     >
       <svg

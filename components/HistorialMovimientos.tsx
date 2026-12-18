@@ -22,7 +22,7 @@ export default function HistorialMovimientos({ movements }: HistorialMovimientos
             {m.note && <p className="mt-0.5 truncate text-sm text-ink-light">{m.note}</p>}
           </div>
           <p
-            className={`shrink-0 whitespace-nowrap text-lg font-bold tabular-nums ${
+            className={`shrink-0 whitespace-nowrap font-hand text-2xl ${
               m.type === "fiado" ? "text-fiado" : "text-abono"
             }`}
           >

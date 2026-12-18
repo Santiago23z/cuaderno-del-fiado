@@ -25,14 +25,14 @@ export default function ModalConfirmarEliminar({
         <button
           type="button"
           onClick={onCancel}
-          className="flex min-h-11 flex-1 items-center justify-center rounded border-2 border-black bg-white px-4 py-3 font-bold text-ink transition-colors hover:bg-black/5 motion-reduce:transition-none"
+          className="flex min-h-11 flex-1 items-center justify-center rounded-md border border-line px-4 py-3 font-medium text-ink transition-colors hover:bg-ink/5 motion-reduce:transition-none"
         >
           Cancelar
         </button>
         <button
           type="button"
           onClick={onConfirm}
-          className="flex min-h-11 flex-1 items-center justify-center rounded border-2 border-black bg-danger px-4 py-3 font-bold text-paper-light transition-opacity hover:opacity-90 motion-reduce:transition-none"
+          className="flex min-h-11 flex-1 items-center justify-center rounded-md bg-danger px-4 py-3 font-medium text-paper-light transition-opacity hover:opacity-90 motion-reduce:transition-none"
         >
           Eliminar
         </button>

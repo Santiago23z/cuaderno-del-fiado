@@ -18,7 +18,7 @@ export default function InputMonto({ id, label, value, onChange, autoFocus }: In
       <label htmlFor={id} className="mb-1 block text-sm font-medium text-ink-light">
         {label}
       </label>
-      <div className="flex items-center gap-2 rounded border-2 border-black bg-paper px-4 py-2">
+      <div className="flex items-center gap-2 rounded-md border border-line bg-paper px-4 py-2">
         <span className="text-2xl font-bold text-ink-muted">$</span>
         <input
           id={id}

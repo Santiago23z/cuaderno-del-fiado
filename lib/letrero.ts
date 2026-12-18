@@ -1,37 +1,28 @@
 /**
- * Estimated width of an average uppercase Bungee character, relative to its
- * own font-size (Bungee is a bold, blocky display face, noticeably wider
- * than a regular sans-serif). Deliberately generous (wider than the real
- * average) so the computed size errs on the side of not overflowing a
- * 320px phone, the narrowest screen this app supports, even for the
- * longest allowed store name (28 characters). Exported so tests can check
- * the no-overflow guarantee against the same assumption the sizing uses.
+ * Estimated width of an average Patrick Hand character, relative to its own
+ * font-size. Not used to size the text anymore (see `getLetreroFontSize`
+ * below): the name wraps to as many lines as it needs inside the "etiqueta"
+ * label, so overflow is never a single-line problem. Kept as a documented
+ * constant so tests can reason about (and guard) the worst case: that no
+ * single character, at the biggest size bucket can give, is ever wider than
+ * the label's own column on the narrowest supported phone (320px).
  */
-export const CHAR_WIDTH_EM = 0.65;
-
-function clampFontSize(length: number, fillFraction: number, minRem: number, maxRem: number): string {
-  // `cqw` ties the size to the sign's own container width (declared with
-  // `container-type: inline-size` in Letrero.tsx), not the viewport. That
-  // way the name keeps filling the same share of the sign at every screen
-  // size, and stops growing once the sign's own max-width is reached,
-  // instead of overflowing it the way a `vw`-based size would past that
-  // point.
-  const idealCqw = (fillFraction * 100) / (length * CHAR_WIDTH_EM);
-  return `clamp(${minRem}rem, ${idealCqw.toFixed(2)}cqw, ${maxRem}rem)`;
-}
+export const CHAR_WIDTH_EM = 0.6;
 
 /**
- * Computes a responsive font-size for the store name painted on the
- * hand-painted sign. The name is the protagonist of the sign: it should
- * fill most of the sign's available width (like a real rotulista would
- * paint it), up to a reasonable letter-height cap on big screens. Longer
- * names (up to ~28 characters, the max allowed) get progressively smaller
- * type so the sign never overflows a narrow (320px) screen. `compact` is
- * used for the smaller, lower-key sign on the client detail screen.
+ * Computes a responsive font-size for the store name written on the
+ * notebook-cover label (`EtiquetaCuaderno`). Short names get to be big and
+ * confident (close to the real cover-label lettering); longer names (up to
+ * the 28-character max) step down to a smaller size and simply wrap onto a
+ * second line, the same way a kid writing on a real label would start
+ * smaller once "Matemáticas" doesn't fit on one line. `compact` is unused
+ * here: the client-detail screen uses a smaller, fixed, single-line size
+ * instead (see `app/cliente/[id]/page.tsx`), since that header never needs
+ * to be the protagonist of the screen.
  */
-export function getLetreroFontSize(nombre: string, compact = false): string {
+export function getLetreroFontSize(nombre: string): string {
   const length = Math.max(nombre.trim().length, 1);
-  return compact
-    ? clampFontSize(length, 0.55, 0.7, 3) // letrero bajo: tope de letra ~3rem (~51px)
-    : clampFontSize(length, 0.85, 0.85, 7); // letrero principal: tope de letra ~7rem (~120px)
+  if (length <= 12) return "clamp(2.25rem, 9vw, 3rem)";
+  if (length <= 20) return "clamp(1.75rem, 7vw, 2.5rem)";
+  return "clamp(1.375rem, 6vw, 2.125rem)";
 }
